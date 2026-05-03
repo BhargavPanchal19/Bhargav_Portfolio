@@ -1,0 +1,128 @@
+Build a modern, minimal 3D developer portfolio website with a strict black and white (monochrome) theme.
+
+🎯 Goal:
+Create a premium, clean, and futuristic portfolio using a black & white color palette. The design should feel elegant, distraction-free, and highly professional, with subtle 3D elements.
+
+🧱 Tech Stack:
+
+* React (Vite)
+* Tailwind CSS
+* React Three Fiber (Three.js)
+* Framer Motion (animations)
+
+🎨 Theme & Design Rules:
+
+* Use ONLY black, white, and grayscale tones
+* Background: pure black (#000000) or off-black (#0a0a0a)
+* Text: white (#ffffff) and light gray (#aaaaaa)
+* Borders: subtle gray (#222 or #333)
+* Avoid bright colors (no neon, no gradients unless very subtle gray)
+* Use clean fonts: Inter / Poppins
+* Maintain high contrast and readability
+
+📐 Layout Structure:
+
+1. Hero Section (Full Screen):
+
+* Split layout:
+  Left → 3D model (robot or abstract AI object)
+  Right → Text
+* Add soft lighting on 3D model (white light on dark background)
+* Text content:
+
+  * Name: Bhargav Panchal
+  * Role: AI/ML Developer | Full Stack Developer
+  * Tagline: "Building intelligent systems with precision"
+  * Short description (2–3 lines)
+* Buttons:
+
+  * Primary: White background + black text
+  * Secondary: Transparent with white border
+* Add smooth fade-in animation
+
+2. 3D Experience:
+
+* Use a clean, minimal 3D model (robot or geometric object)
+* Slow rotation or subtle mouse interaction
+* No heavy textures, keep it smooth and elegant
+
+3. About Section:
+
+* Minimal text block
+* Use spacing instead of borders
+* Add subtle divider lines
+
+4. Skills Section:
+
+* Grid layout with monochrome cards
+* Each card:
+
+  * Black background
+  * White text
+  * Thin border
+* Hover effect:
+
+  * Slight scale
+  * Soft glow (white shadow, very subtle)
+
+5. Projects Section:
+
+* Card-based layout
+* Black cards with white text
+* Hover:
+
+  * Border highlight
+  * Smooth lift animation
+* Each project:
+
+  * Name
+  * Description (problem → solution)
+  * Tech stack
+  * GitHub + Live links
+
+6. Experience / Education:
+
+* Vertical timeline (thin white line)
+* Minimal icons
+
+7. Contact Section:
+
+* Simple and clean
+* White input fields on black background
+* Thin borders only
+
+⚡ Animations:
+
+* Smooth scroll
+* Section fade-up animation
+* Button hover transitions
+* Subtle cursor interaction (optional)
+
+🚀 Performance:
+
+* Optimize 3D model (low poly, compressed)
+* Lazy load 3D canvas
+* Keep animations lightweight
+
+📱 Responsive Design:
+
+* Mobile:
+
+  * Stack layout (3D on top)
+  * Reduce 3D complexity
+  * Larger text for readability
+
+📦 Bonus Features:
+
+* Custom cursor (white dot / ring)
+* Scroll progress indicator
+* Minimal loading animation (black screen fade-in)
+
+🎯 Output Requirements:
+
+* Clean component-based structure
+* Reusable components
+* Well-commented code
+* Ready for deployment
+
+Avoid clutter, keep everything minimal, balanced, and premium.

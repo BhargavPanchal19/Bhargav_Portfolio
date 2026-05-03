@@ -16,6 +16,21 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 - **API codegen**: Orval (from OpenAPI spec)
 - **Build**: esbuild (CJS bundle)
 
+## Artifacts
+
+### Portfolio (`artifacts/portfolio`) — preview path: `/`
+- **Type**: React + Vite (frontend-only, no backend)
+- **Purpose**: Bhargav Panchal's personal developer portfolio
+- **Theme**: Strict black & white monochrome (#0a0a0a background)
+- **Key features**:
+  - React Three Fiber 3D wireframe icosahedron in Hero section
+  - Framer Motion animations (fade-in, scroll-triggered, staggered)
+  - Custom cursor (white dot/ring)
+  - Scroll progress indicator
+  - Loading screen animation
+  - Sections: Hero, About, Skills, Projects, Experience/Education, Contact
+  - Sticky nav bar with smooth scroll
+
 ## Key Commands
 
 - `pnpm run typecheck` — full typecheck across all packages
