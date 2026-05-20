@@ -6,6 +6,8 @@
 [build.environment]
   NODE_VERSION = "22"
   PNPM_VERSION = "10.33.3"
+  # Vite SPA — skip Next.js plugin if enabled in Netlify UI
+  NETLIFY_NEXT_PLUGIN_SKIP = "true"
 
 # SPA client-side routing (wouter)
 [[redirects]]
