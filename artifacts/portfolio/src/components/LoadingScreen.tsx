@@ -18,9 +18,9 @@ export default function LoadingScreen() {
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.8, ease: "easeInOut" }}
-          className="fixed inset-0 z-[100000] bg-[#0a0a0a] flex items-center justify-center flex-col gap-6"
+          className="fixed inset-0 z-[100000] bg-background flex items-center justify-center flex-col gap-6"
         >
-          <div className="text-white text-sm tracking-[0.3em] font-medium uppercase relative overflow-hidden">
+          <div className="text-foreground text-sm tracking-[0.3em] font-medium uppercase relative overflow-hidden">
             <motion.div
               initial={{ y: "100%" }}
               animate={{ y: "0%" }}
@@ -30,13 +30,13 @@ export default function LoadingScreen() {
             </motion.div>
           </div>
           <motion.div 
-            className="w-48 h-[1px] bg-white/20 relative overflow-hidden"
+            className="w-48 h-[1px] bg-border relative overflow-hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.3 }}
           >
             <motion.div 
-              className="absolute top-0 left-0 bottom-0 bg-white"
+              className="absolute top-0 left-0 bottom-0 bg-foreground"
               initial={{ width: "0%" }}
               animate={{ width: "100%" }}
               transition={{ duration: 1, ease: "easeInOut" }}

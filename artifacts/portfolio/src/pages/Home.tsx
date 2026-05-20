@@ -7,10 +7,15 @@ import Projects from "@/components/Projects";
 import Timeline from "@/components/Timeline";
 import Contact from "@/components/Contact";
 
+import DecorativeScrollLine from "@/components/DecorativeScrollLine";
+import ScrollProgressLine from "@/components/ScrollProgressLine";
+
 export default function Home() {
   return (
-    <main className="bg-[#0a0a0a] min-h-screen text-white selection:bg-white selection:text-black">
+    <main className="bg-background min-h-screen text-foreground selection:bg-foreground selection:text-background relative">
       <LoadingScreen />
+      <DecorativeScrollLine />
+      <ScrollProgressLine />
       <Navbar />
       
       <Hero />
@@ -20,8 +25,8 @@ export default function Home() {
       <Timeline />
       <Contact />
       
-      <footer className="py-8 bg-[#0a0a0a] border-t border-white/10 text-center">
-        <p className="text-white/40 text-sm font-light">
+      <footer className="py-8 bg-background border-t border-border text-center">
+        <p className="text-muted-foreground text-sm font-light">
           © {new Date().getFullYear()} Bhargav Panchal. All rights reserved.
         </p>
       </footer>

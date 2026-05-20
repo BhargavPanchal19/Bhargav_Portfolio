@@ -70,54 +70,54 @@
   --elevate-1: rgba(255,255,255, .03);
   --elevate-2: rgba(255,255,255, .08);
 
-  --background: 0 0% 4%;
-  --foreground: 0 0% 100%;
-  --border: 0 0% 13%;
-  --card: 0 0% 7%;
-  --card-foreground: 0 0% 100%;
-  --card-border: 0 0% 13%;
-  --sidebar: 0 0% 4%;
-  --sidebar-foreground: 0 0% 100%;
-  --sidebar-border: 0 0% 13%;
-  --sidebar-primary: 0 0% 100%;
-  --sidebar-primary-foreground: 0 0% 0%;
-  --sidebar-accent: 0 0% 10%;
-  --sidebar-accent-foreground: 0 0% 100%;
-  --sidebar-ring: 0 0% 20%;
-  --popover: 0 0% 7%;
-  --popover-foreground: 0 0% 100%;
-  --popover-border: 0 0% 13%;
-  --primary: 0 0% 100%;
-  --primary-foreground: 0 0% 0%;
-  --secondary: 0 0% 15%;
-  --secondary-foreground: 0 0% 100%;
-  --muted: 0 0% 10%;
-  --muted-foreground: 0 0% 67%;
-  --accent: 0 0% 15%;
-  --accent-foreground: 0 0% 100%;
-  --destructive: 0 0% 15%;
+  --background: 220 23% 97%;
+  --foreground: 224 28% 12%;
+  --border: 220 17% 84%;
+  --card: 0 0% 100%;
+  --card-foreground: 224 28% 12%;
+  --card-border: 220 20% 88%;
+  --sidebar: 220 23% 96%;
+  --sidebar-foreground: 224 28% 12%;
+  --sidebar-border: 220 20% 87%;
+  --sidebar-primary: 224 28% 12%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 220 24% 93%;
+  --sidebar-accent-foreground: 224 28% 12%;
+  --sidebar-ring: 220 14% 70%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 224 28% 12%;
+  --popover-border: 220 20% 88%;
+  --primary: 224 28% 12%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 220 25% 93%;
+  --secondary-foreground: 224 28% 12%;
+  --muted: 220 24% 94%;
+  --muted-foreground: 220 14% 36%;
+  --accent: 220 25% 93%;
+  --accent-foreground: 224 28% 12%;
+  --destructive: 0 84% 60%;
   --destructive-foreground: 0 0% 100%;
-  --input: 0 0% 13%;
-  --ring: 0 0% 100%;
-  --chart-1: 0 0% 100%;
-  --chart-2: 0 0% 80%;
-  --chart-3: 0 0% 60%;
-  --chart-4: 0 0% 40%;
-  --chart-5: 0 0% 20%;
+  --input: 220 20% 86%;
+  --ring: 224 28% 12%;
+  --chart-1: 220 60% 45%;
+  --chart-2: 170 55% 40%;
+  --chart-3: 30 70% 45%;
+  --chart-4: 280 60% 55%;
+  --chart-5: 340 60% 50%;
 
   --app-font-sans: 'Inter', sans-serif;
   --app-font-serif: Georgia, serif;
   --app-font-mono: Menlo, monospace;
   --radius: .5rem;
   
-  --shadow-2xs: 0px 2px 0px 0px rgba(255,255,255, 0.05);
-  --shadow-xs: 0px 2px 0px 0px rgba(255,255,255, 0.05);
-  --shadow-sm: 0px 2px 0px 0px rgba(255,255,255, 0.05), 0px 1px 2px -1px rgba(255,255,255, 0.05);
-  --shadow: 0px 2px 0px 0px rgba(255,255,255, 0.05), 0px 1px 2px -1px rgba(255,255,255, 0.05);
-  --shadow-md: 0px 2px 0px 0px rgba(255,255,255, 0.05), 0px 2px 4px -1px rgba(255,255,255, 0.05);
-  --shadow-lg: 0px 2px 0px 0px rgba(255,255,255, 0.05), 0px 4px 6px -1px rgba(255,255,255, 0.05);
-  --shadow-xl: 0px 2px 0px 0px rgba(255,255,255, 0.05), 0px 8px 10px -1px rgba(255,255,255, 0.05);
-  --shadow-2xl: 0px 2px 0px 0px rgba(255,255,255, 0.05);
+  --shadow-2xs: 0px 1px 1px 0px rgba(15, 23, 42, 0.04);
+  --shadow-xs: 0px 1px 2px 0px rgba(15, 23, 42, 0.05);
+  --shadow-sm: 0px 2px 6px -1px rgba(15, 23, 42, 0.08), 0px 1px 2px -1px rgba(15, 23, 42, 0.06);
+  --shadow: 0px 4px 12px -2px rgba(15, 23, 42, 0.09), 0px 2px 4px -2px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0px 8px 20px -4px rgba(15, 23, 42, 0.1), 0px 4px 8px -4px rgba(15, 23, 42, 0.07);
+  --shadow-lg: 0px 12px 28px -6px rgba(15, 23, 42, 0.12), 0px 6px 12px -6px rgba(15, 23, 42, 0.08);
+  --shadow-xl: 0px 20px 40px -10px rgba(15, 23, 42, 0.14), 0px 8px 16px -8px rgba(15, 23, 42, 0.08);
+  --shadow-2xl: 0px 24px 48px -12px rgba(15, 23, 42, 0.16);
   --tracking-normal: 0em;
   --spacing: 0.25rem;
 
@@ -173,6 +173,15 @@
   --chart-3: 0 0% 60%;
   --chart-4: 0 0% 40%;
   --chart-5: 0 0% 20%;
+
+  --shadow-2xs: 0px 2px 0px 0px rgba(255,255,255, 0.05);
+  --shadow-xs: 0px 2px 0px 0px rgba(255,255,255, 0.05);
+  --shadow-sm: 0px 2px 0px 0px rgba(255,255,255, 0.05), 0px 1px 2px -1px rgba(255,255,255, 0.05);
+  --shadow: 0px 2px 0px 0px rgba(255,255,255, 0.05), 0px 1px 2px -1px rgba(255,255,255, 0.05);
+  --shadow-md: 0px 2px 0px 0px rgba(255,255,255, 0.05), 0px 2px 4px -1px rgba(255,255,255, 0.05);
+  --shadow-lg: 0px 2px 0px 0px rgba(255,255,255, 0.05), 0px 4px 6px -1px rgba(255,255,255, 0.05);
+  --shadow-xl: 0px 2px 0px 0px rgba(255,255,255, 0.05), 0px 8px 10px -1px rgba(255,255,255, 0.05);
+  --shadow-2xl: 0px 2px 0px 0px rgba(255,255,255, 0.05);
 }
 
 @layer base {
@@ -181,10 +190,25 @@
   }
 
   html, body {
-    background: #0a0a0a;
-    color: white;
+    background-color: hsl(var(--background));
+    background-image:
+      radial-gradient(1200px 800px at 10% -10%, rgba(99, 102, 241, 0.08), transparent 55%),
+      radial-gradient(1000px 700px at 90% -20%, rgba(14, 165, 233, 0.06), transparent 55%);
+    background-attachment: fixed;
+    color: hsl(var(--foreground));
     cursor: none; /* Hide default cursor for custom cursor */
     @apply font-sans antialiased;
+  }
+
+  html.dark, html.dark body {
+    background-image: none;
+  }
+
+  @media (hover: none), (pointer: coarse) {
+    html, body {
+      cursor: auto;
+      background-attachment: scroll;
+    }
   }
 }
 

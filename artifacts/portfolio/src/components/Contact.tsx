@@ -2,99 +2,167 @@ import { motion } from "framer-motion";
 import { Send } from "lucide-react";
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
+import { submitContactMessage } from "@/lib/contact";
+import { isFirebaseConfigured } from "@/lib/firebase";
 
 export default function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setIsSubmitting(true);
-    
-    // Simulate form submission
-    setTimeout(() => {
-      setIsSubmitting(false);
+    const form = e.currentTarget;
+
+    if (!isFirebaseConfigured()) {
       toast({
-        title: "Message Sent",
+        title: "Firebase not configured",
+        description:
+          "Add your VITE_FIREBASE_* keys to artifacts/portfolio/.env and restart the dev server.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    const name = (form.elements.namedItem("name") as HTMLInputElement).value;
+    const email = (form.elements.namedItem("email") as HTMLInputElement).value;
+    const message = (form.elements.namedItem("message") as HTMLTextAreaElement)
+      .value;
+
+    setIsSubmitting(true);
+
+    try {
+      await submitContactMessage({ name, email, message });
+      form.reset();
+      toast({
+        title: "Message sent",
         description: "Thank you for reaching out. I'll get back to you shortly.",
       });
-      (e.target as HTMLFormElement).reset();
-    }, 1000);
+    } catch (error) {
+      console.error("Contact form submission failed:", error);
+      toast({
+        title: "Could not send message",
+        description:
+          error instanceof Error
+            ? error.message
+            : "Please try again in a moment.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
-    <section id="contact" className="py-32 md:py-48 bg-[#0a0a0a] border-t border-white/5">
-      <div className="container mx-auto px-6 md:px-12 max-w-5xl">
+    <section id="contact" className="border-t border-border py-32 md:py-48">
+      <div className="container mx-auto max-w-5xl px-6 md:px-12">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="grid grid-cols-1 md:grid-cols-2 gap-16"
+          className="grid grid-cols-1 gap-16 md:grid-cols-2"
         >
           <div>
-            <h2 className="text-sm tracking-[0.2em] text-white/40 uppercase font-medium mb-8">Let's Talk</h2>
-            <h3 className="text-4xl md:text-6xl font-light text-white mb-6">
+            <h2 className="mb-8 text-sm font-medium uppercase tracking-[0.2em] text-muted-foreground">
+              Let&apos;s Talk
+            </h2>
+            <h3 className="mb-6 text-4xl font-light text-foreground md:text-6xl">
               Start a conversation.
             </h3>
-            <p className="text-white/50 leading-relaxed font-light mb-12">
-              Whether you have a project in mind, a role to fill, or just want to say hi, my inbox is always open. Let's build something exceptional.
+            <p className="mb-12 font-light leading-relaxed text-muted-foreground">
+              Whether you have a project in mind, a role to fill, or just want
+              to say hi, my inbox is always open. Let&apos;s build something
+              exceptional.
             </p>
-            
+
             <div className="flex flex-col gap-4">
-              <a href="mailto:hello@bhargav.dev" className="text-lg text-white hover:text-white/70 transition-colors inline-block w-fit font-medium">hello@bhargav.dev</a>
-              <div className="flex gap-6 mt-4">
-                <a href="#" className="text-white/40 hover:text-white transition-colors">GitHub</a>
-                <a href="#" className="text-white/40 hover:text-white transition-colors">LinkedIn</a>
-                <a href="#" className="text-white/40 hover:text-white transition-colors">Twitter</a>
+              <a
+                href="mailto:bhargav.projects19@gmail.com"
+                className="inline-block w-fit text-lg font-medium text-foreground transition-colors hover:text-muted-foreground"
+              >
+                bhargav.projects19@gmail.com
+              </a>
+              <div className="mt-4 flex gap-6">
+                <a
+                  href="https://github.com/BhargavPanchal19"
+                  className="text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  GitHub
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/bhargav-panchal-08b818315/"
+                  className="text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  LinkedIn
+                </a>
               </div>
             </div>
           </div>
 
-          <div className="bg-[#0c0c0c] p-8 md:p-10 border border-white/10">
+          <div className="border border-border bg-card p-8 md:p-10">
             <form onSubmit={handleSubmit} className="flex flex-col gap-6">
-              <div className="flex flex-col gap-2">
-                <label htmlFor="name" className="text-xs uppercase tracking-widest text-white/50 font-medium">Name</label>
-                <input 
-                  type="text" 
-                  id="name" 
+              <motion.div className="flex flex-col gap-2">
+                <label
+                  htmlFor="name"
+                  className="text-xs font-medium uppercase tracking-widest text-muted-foreground"
+                >
+                  Name
+                </label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
                   required
-                  className="bg-transparent border-b border-white/20 pb-2 text-white focus:outline-none focus:border-white transition-colors placeholder:text-white/20"
-                  placeholder="John Doe"
+                  autoComplete="name"
+                  className="border-b border-border bg-transparent pb-2 text-foreground transition-colors placeholder:text-muted-foreground/60 focus:border-foreground focus:outline-none"
+                  placeholder="Your Name"
                   data-testid="input-name"
                 />
-              </div>
-              <div className="flex flex-col gap-2">
-                <label htmlFor="email" className="text-xs uppercase tracking-widest text-white/50 font-medium">Email</label>
-                <input 
-                  type="email" 
-                  id="email" 
+              </motion.div>
+              <motion.div className="flex flex-col gap-2">
+                <label
+                  htmlFor="email"
+                  className="text-xs font-medium uppercase tracking-widest text-muted-foreground"
+                >
+                  Email
+                </label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
                   required
-                  className="bg-transparent border-b border-white/20 pb-2 text-white focus:outline-none focus:border-white transition-colors placeholder:text-white/20"
-                  placeholder="john@example.com"
+                  autoComplete="email"
+                  className="border-b border-border bg-transparent pb-2 text-foreground transition-colors placeholder:text-muted-foreground/60 focus:border-foreground focus:outline-none"
+                  placeholder="Your Email"
                   data-testid="input-email"
                 />
-              </div>
-              <div className="flex flex-col gap-2">
-                <label htmlFor="message" className="text-xs uppercase tracking-widest text-white/50 font-medium">Message</label>
-                <textarea 
-                  id="message" 
+              </motion.div>
+              <motion.div className="flex flex-col gap-2">
+                <label
+                  htmlFor="message"
+                  className="text-xs font-medium uppercase tracking-widest text-muted-foreground"
+                >
+                  Message
+                </label>
+                <textarea
+                  id="message"
+                  name="message"
                   required
                   rows={4}
-                  className="bg-transparent border-b border-white/20 pb-2 text-white focus:outline-none focus:border-white transition-colors resize-none placeholder:text-white/20"
+                  className="resize-none border-b border-border bg-transparent pb-2 text-foreground transition-colors placeholder:text-muted-foreground/60 focus:border-foreground focus:outline-none"
                   placeholder="Tell me about your project..."
                   data-testid="input-message"
                 />
-              </div>
-              
-              <button 
+              </motion.div>
+
+              <button
                 type="submit"
                 disabled={isSubmitting}
-                className="group flex items-center justify-between bg-white text-black px-6 py-4 mt-4 font-medium hover:bg-white/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                className="group mt-4 flex items-center justify-between bg-foreground px-6 py-4 font-medium text-background transition-colors hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
                 data-testid="btn-submit"
               >
                 <span>{isSubmitting ? "Sending..." : "Send Message"}</span>
-                <Send className="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+                <Send className="h-4 w-4 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
               </button>
             </form>
           </div>
