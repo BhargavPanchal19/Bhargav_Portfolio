@@ -5,6 +5,8 @@ import { ArrowUpRight, ChevronDown, ExternalLink } from "lucide-react";
 /** Replace with your live deploy URLs when available */
 const DUDH_SATHI_PLAY_STORE =
   "https://play.google.com/store/apps/details?id=com.dudhsathi.milk_dairy_app&pcampaignid=web_share";
+const SPLITSETTLE_PLAY_STORE =
+  "https://play.google.com/store/apps/details?id=com.internship.splitkar&pcampaignid=web_share";
 /** Update these with your real deployed URLs */
 const FITNESS_LIVE_URL = "https://your-fitness-site.com";
 const WHATSAPP_ANALYZER_LIVE_URL = "https://your-whatsapp-analyzer.com";
@@ -61,17 +63,29 @@ const personalProjects: Project[] = [
       "Smart templates and AI copy/layout suggestions for weddings, birthdays, corporate events, and festivals—export or share cards without design tools.",
   },
   {
-    id: "society-manage",
-    title: "Society Management App",
+    id: "home-circle",
+    title: "Home Circle",
     description:
-      "Residential society management—members, maintenance, notices, and community workflows in one mobile-first app.",
+      "Comprehensive society management platform for housing communities—resident operations, gate security, visitor approvals, maintenance tracking, and notice boards.",
     tech: ["React Native", "Firebase", "TypeScript"],
-    comingSoon: true,
-    details: "Currently in development. Full society operations suite launching soon.",
-  },
+    details:
+      "Designed for modern apartment complexes and housing societies with role-based access for Residents, Admin Committees, and Security Personnel. Features real-time visitor check-ins & approvals, emergency security alerts, complaint ticketing, maintenance fee records, and digital announcements.",
+  }
+
+
 ];
 
 const teamProjects: Project[] = [
+  {
+    id: "splitsettle",
+    title: "SplitSettle",
+    description:
+      "Split expenses, track balances & settle bills with friends effortlessly.",
+    tech: ["Flutter", "Firebase", "Dart"],
+    playStoreUrl: SPLITSETTLE_PLAY_STORE,
+    details:
+      "Collaborative group expense splitting application built to manage shared spending, track who owes what, and settle up easily. Live on Google Play Store; tap the link below to view or install.",
+  },
   {
     id: "dudh-sathi",
     title: "Dudh Sathi",

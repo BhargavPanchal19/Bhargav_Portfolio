@@ -1,9 +1,10 @@
 import { motion } from "framer-motion";
-import { Send } from "lucide-react";
+import { Send, Download, ExternalLink } from "lucide-react";
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
 import { submitContactMessage } from "@/lib/contact";
 import { isFirebaseConfigured } from "@/lib/firebase";
+import { RESUME_DOWNLOAD_NAME, RESUME_PATH } from "@/lib/resume";
 
 export default function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -77,10 +78,10 @@ export default function Contact() {
 
             <div className="flex flex-col gap-4">
               <a
-                href="mailto:bhargav.projects19@gmail.com"
+                href="mailto:bhargavpnchal19@gmail.com"
                 className="inline-block w-fit text-lg font-medium text-foreground transition-colors hover:text-muted-foreground"
               >
-                bhargav.projects19@gmail.com
+                bhargavpnchal19@gmail.com
               </a>
               <div className="mt-4 flex gap-6">
                 <a
@@ -95,6 +96,33 @@ export default function Contact() {
                 >
                   LinkedIn
                 </a>
+              </div>
+
+              <div className="mt-8 pt-8 border-t border-border flex flex-col gap-4">
+                <h4 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+                  Resume
+                </h4>
+                <div className="flex flex-wrap gap-4">
+                  <a
+                    href={RESUME_PATH}
+                    download={RESUME_DOWNLOAD_NAME}
+                    className="group flex items-center gap-2 border border-border px-4 py-3 text-sm font-medium text-foreground transition-all duration-300 hover:bg-muted"
+                    data-testid="contact-download-resume"
+                  >
+                    <Download className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
+                    <span>Download PDF</span>
+                  </a>
+                  <a
+                    href={RESUME_PATH}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex items-center gap-2 border border-border px-4 py-3 text-sm font-medium text-foreground transition-all duration-300 hover:bg-muted"
+                    data-testid="contact-view-resume"
+                  >
+                    <ExternalLink className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    <span>View Online</span>
+                  </a>
+                </div>
               </div>
             </div>
           </div>

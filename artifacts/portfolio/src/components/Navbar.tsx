@@ -49,18 +49,26 @@ export default function Navbar() {
 
   return (
     <motion.nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${
-        scrolled
+      className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${scrolled
           ? "bg-background/80 backdrop-blur-md border-b border-border py-4 shadow-[0_8px_30px_rgba(15,23,42,0.08)] dark:shadow-none"
           : "bg-transparent py-6"
-      }`}
+        }`}
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.8, ease: "easeOut" }}
     >
       <div className="container mx-auto px-6 md:px-12 flex justify-between items-center">
-        <Link href="/" className="text-foreground font-bold text-xl tracking-tighter" data-testid="link-home">
-          BP<span className="text-muted-foreground">.</span>
+        <Link
+          href="/"
+          className="inline-flex items-center gap-2.5 text-foreground font-bold tracking-tighter"
+          data-testid="link-home"
+        >
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border bg-foreground text-base font-bold tracking-tight text-background">
+            BP
+          </span>
+          <span className="text-sm sm:text-base font-semibold tracking-wide whitespace-nowrap">
+            Bhargav Panchal
+          </span>
         </Link>
 
         <div className="hidden md:flex items-center gap-8">
@@ -105,9 +113,8 @@ export default function Navbar() {
       </div>
 
       <div
-        className={`md:hidden overflow-hidden transition-[max-height,opacity] duration-300 ${
-          mobileMenuOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
-        }`}
+        className={`md:hidden overflow-hidden transition-[max-height,opacity] duration-300 ${mobileMenuOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
+          }`}
       >
         <div className="container mx-auto px-6 pt-2 pb-4 flex flex-col gap-3 border-t border-border bg-background/90 backdrop-blur-md">
           {navLinks.map((link) => (

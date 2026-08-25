@@ -14,7 +14,7 @@ function AnimatedShape({ isDark }: AnimatedShapeProps) {
     if (meshRef.current) {
       meshRef.current.rotation.x += delta * 0.1;
       meshRef.current.rotation.y += delta * 0.15;
-      
+
       // Subtle float
       meshRef.current.position.y = Math.sin(state.clock.elapsedTime * 0.5) * 0.2;
     }

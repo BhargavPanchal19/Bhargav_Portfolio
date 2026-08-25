@@ -17,10 +17,10 @@ export default function About() {
           <div className="md:pr-8">
             <h2 className="text-sm tracking-[0.2em] text-muted-foreground uppercase font-medium mb-6">About</h2>
             <h3 className="text-3xl md:text-5xl font-light text-foreground leading-tight mb-6 max-w-[700px]">
-              I craft production-grade AI systems and scalable full-stack applications.
+              I build with AI—and ship real products, faster.
             </h3>
             <p className="text-lg text-muted-foreground leading-relaxed max-w-[650px] font-light">
-              Passionate about the intersection of machine learning and elegant software engineering. I believe in writing code that is as beautiful under the hood as the interface it powers. With a foundation in robust backend architecture and cutting-edge AI models, I build solutions that don't just work—they excel.
+              Every project on this site was built with AI in the loop. That's not a secret—it's how I work. Using AI saves me a lot of time: less boilerplate, fewer dead ends, more room to actually build. I set the direction, architect the stack, review every piece, and ship. AI handles the heavy lifting; I handle the product, the structure, and making sure it works when users hit it. Full-stack, ML, mobile—same workflow, ship in less time, still my call on what goes live.
             </p>
           </div>
 
